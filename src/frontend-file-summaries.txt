@@ -1,0 +1,15 @@
+{
+  "frontend/src/App.tsx": "Main application component that manages the hero section visibility and renders the 3D scene with control panel layout.",
+  "frontend/src/components/Scene3D.tsx": "React Three Fiber canvas component that renders the 3D scene with camera, lighting, orbit controls, and the main geometry.",
+  "frontend/src/components/Geometry3D.tsx": "Component that renders different 3D geometries (sphere, cube, torus, abstract) with customizable materials and rotation animations.",
+  "frontend/src/components/ControlPanel.tsx": "Side panel component containing all customization controls for geometry type, colors, animation speed, preset management, and export functionality.",
+  "frontend/src/components/PresetManager.tsx": "Component for saving and loading wallpaper presets to/from the backend with user feedback via toasts.",
+  "frontend/src/components/HeroSection.tsx": "Landing page hero section with background image, gradient overlay, and call-to-action button to start creating wallpapers.",
+  "frontend/src/components/Footer.tsx": "Footer component with copyright notice and attribution link to caffeine.ai with UTM tracking parameters.",
+  "frontend/src/hooks/useWallpaperConfig.ts": "Custom hook managing wallpaper configuration state including geometry type, colors, background, and animation speed.",
+  "frontend/src/hooks/useSceneExport.ts": "Custom hook that captures the 3D canvas and exports it as a high-resolution PNG image (1920x1080).",
+  "frontend/src/hooks/usePresetManager.ts": "Custom hook for serializing/deserializing wallpaper configs and interacting with backend preset storage methods.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend data fetching, currently includes preset existence check query.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining vibrant orange/red theme tokens for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended color palette using orange/red theme, custom font family (Inter), and additional shadow utilities."
+}

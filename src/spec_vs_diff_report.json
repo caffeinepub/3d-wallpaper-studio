@@ -1,0 +1,69 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-22T07:33:18.272Z",
+  "summary": "The implementation covers most requirements, but has gaps in preset management and image loading. REQ-4 allows only one preset per user (not multiple named presets), and REQ-6's generated image may not exist at the expected path.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Store user-created wallpaper presets (plural) with ability to save multiple named configurations",
+      "reason": "Backend only supports one preset per user via containsKey(caller) check. Users cannot save multiple named presets as requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Display generated background images as static assets from frontend/public/assets/generated",
+      "reason": "Hero background references /assets/generated/hero-3d.dim_1920x1080.png but no evidence in diff that this file exists or was generated.",
+      "evidence": [
+        "frontend/src/components/HeroSection.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication and login UI",
+      "reason": "No authentication, login, or identity management was requested in BuildRequest. PresetManager, useActor, useInternetIdentity hooks implement full II integration not specified.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/components/PresetManager.tsx"
+      ]
+    },
+    {
+      "description": "Toast notifications via sonner library",
+      "reason": "Toast notifications were not requested in any requirement. Diff shows toast usage throughout control panel and preset management.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PresetManager.tsx",
+        "frontend/src/hooks/useSceneExport.ts"
+      ]
+    }
+  ],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ControlPanel.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Geometry3D.tsx",
+    "frontend/src/components/HeroSection.tsx",
+    "frontend/src/components/PresetManager.tsx",
+    "frontend/src/components/Scene3D.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePresetManager.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSceneExport.ts",
+    "frontend/src/hooks/useWallpaperConfig.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

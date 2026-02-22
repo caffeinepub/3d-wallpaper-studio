@@ -1,0 +1,126 @@
+{
+  "kind": "build_request",
+  "title": "Create 3D wallpaper generator",
+  "projectName": "3D Wallpaper Studio",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a 3D scene using React Three Fiber that renders dynamic 3D wallpaper designs with customizable geometries, materials, and lighting",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "3d wallpaper creat"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 3D canvas renders in the viewport using React Three Fiber",
+        "The scene includes at least one customizable 3D element (sphere, cube, torus, or abstract geometry)",
+        "Scene has adjustable lighting (ambient, directional, or point lights)",
+        "Camera controls allow users to rotate and zoom the view"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement controls to customize 3D wallpaper properties including colors, geometry type, animation speed, and background",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "3d wallpaper creat"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI controls allow changing primary and secondary colors",
+        "Users can select different geometry types (sphere, cube, torus, abstract shapes)",
+        "Animation speed can be adjusted with a slider",
+        "Background color or gradient can be customized"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add functionality to export the 3D wallpaper as a high-resolution image file",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "3d wallpaper creat"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Export button captures the current 3D scene",
+        "Generated image is at least 1920x1080 resolution",
+        "Image downloads to user's device in PNG format"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Store user-created wallpaper presets in the backend for later retrieval",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "3d wallpaper creat"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can save their wallpaper configurations with a name",
+        "Saved presets are persisted in the backend",
+        "Users can load previously saved presets",
+        "Each preset stores geometry type, colors, animation settings, and camera position"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Design a modern, creative visual theme with vibrant colors, smooth gradients, and an intuitive layout that emphasizes the 3D canvas while keeping controls accessible",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses vibrant, eye-catching colors (avoid blue and purple unless for specific elements)",
+        "Typography is clean and modern",
+        "Layout prioritizes the 3D canvas with controls in a side panel or overlay",
+        "Overall design feels cohesive and creative, suitable for a 3D design tool"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Display generated background images as static assets from frontend/public/assets/generated",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are referenced from the public assets directory",
+        "Images load correctly in the UI without backend routing"
+      ]
+    }
+  ],
+  "constraints": [],
+  "nonGoals": [
+    "Support for importing external 3D models or OBJ files",
+    "Real-time collaboration features",
+    "Social sharing to external platforms",
+    "Video export or GIF animation export"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract geometric 3D-style hero background with vibrant gradients and depth (hero-3d.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

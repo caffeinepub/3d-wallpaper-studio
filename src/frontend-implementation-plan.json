@@ -1,0 +1,166 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "3D Wallpaper Studio - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a 3D scene using React Three Fiber that renders dynamic 3D wallpaper designs with customizable geometries, materials, and lighting",
+      "acceptanceCriteria": [
+        "A 3D canvas renders in the viewport using React Three Fiber",
+        "The scene includes at least one customizable 3D element (sphere, cube, torus, or abstract geometry)",
+        "Scene has adjustable lighting (ambient, directional, or point lights)",
+        "Camera controls allow users to rotate and zoom the view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Add React Three Fiber dependencies (@react-three/fiber, @react-three/drei, three) to support 3D rendering in the browser"
+        },
+        {
+          "path": "frontend/src/components/Scene3D.tsx",
+          "operation": "create",
+          "description": "Create React Three Fiber canvas component with Camera, OrbitControls from @react-three/drei, ambient and directional lighting, and a placeholder 3D mesh (sphere). Accept props for geometry type, colors, and animation settings"
+        },
+        {
+          "path": "frontend/src/components/Geometry3D.tsx",
+          "operation": "create",
+          "description": "Create component that renders different 3D geometries (sphere, cube, torus, abstract shapes) based on passed geometry type prop. Apply materials with customizable colors and handle rotation animation"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render Scene3D component as the main viewport. Pass initial configuration state for geometry, colors, and animation. Wire up the 3D canvas to fill the main content area"
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement controls to customize 3D wallpaper properties including colors, geometry type, animation speed, and background",
+      "acceptanceCriteria": [
+        "UI controls allow changing primary and secondary colors",
+        "Users can select different geometry types (sphere, cube, torus, abstract shapes)",
+        "Animation speed can be adjusted with a slider",
+        "Background color or gradient can be customized"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ControlPanel.tsx",
+          "operation": "create",
+          "description": "Create control panel component using shadcn/ui components (Select, Slider, Input with color type). Include controls for geometry type selection, primary/secondary color pickers, animation speed slider, and background color picker. Emit onChange events for each control"
+        },
+        {
+          "path": "frontend/src/hooks/useWallpaperConfig.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage wallpaper configuration state including geometry type, primary color, secondary color, animation speed, background color, and camera position. Export state and setter functions"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate useWallpaperConfig hook to manage configuration state. Pass configuration to Scene3D component and ControlPanel component. Wire ControlPanel callbacks to update configuration state"
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add functionality to export the 3D wallpaper as a high-resolution image file",
+      "acceptanceCriteria": [
+        "Export button captures the current 3D scene",
+        "Generated image is at least 1920x1080 resolution",
+        "Image downloads to user's device in PNG format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSceneExport.ts",
+          "operation": "create",
+          "description": "Create custom hook that captures the current Three.js canvas content at 1920x1080 resolution using gl.domElement.toDataURL() or renderer.domElement.toBlob(). Return an export function that triggers PNG download to user's device"
+        },
+        {
+          "path": "frontend/src/components/ControlPanel.tsx",
+          "operation": "modify",
+          "description": "Add Export button using shadcn/ui Button component. Wire button click to call the export function from useSceneExport hook. Display loading state during export process"
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Store user-created wallpaper presets in the backend for later retrieval",
+      "acceptanceCriteria": [
+        "Users can save their wallpaper configurations with a name",
+        "Saved presets are persisted in the backend",
+        "Users can load previously saved presets",
+        "Each preset stores geometry type, colors, animation settings, and camera position"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePresetManager.ts",
+          "operation": "create",
+          "description": "Create custom hook that serializes wallpaper configuration to JSON, then to Uint8Array for backend storage. Implement savePreset function that calls backend.storePreset(), loadPreset function that calls backend.getPreset() and deserializes, and checkPresetExists function that calls backend.isPresetStored()"
+        },
+        {
+          "path": "frontend/src/components/PresetManager.tsx",
+          "operation": "create",
+          "description": "Create preset management UI component with Save and Load buttons using shadcn/ui components. Include input field for preset name (used only in UI, backend stores one preset per user). Wire Save button to usePresetManager savePreset. Wire Load button to usePresetManager loadPreset. Display success/error messages"
+        },
+        {
+          "path": "frontend/src/components/ControlPanel.tsx",
+          "operation": "modify",
+          "description": "Integrate PresetManager component into the control panel. Pass current wallpaper configuration to PresetManager. When a preset is loaded, update the wallpaper configuration state"
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Design a modern, creative visual theme with vibrant colors, smooth gradients, and an intuitive layout that emphasizes the 3D canvas while keeping controls accessible",
+      "acceptanceCriteria": [
+        "Color scheme uses vibrant, eye-catching colors (avoid blue and purple unless for specific elements)",
+        "Typography is clean and modern",
+        "Layout prioritizes the 3D canvas with controls in a side panel or overlay",
+        "Overall design feels cohesive and creative, suitable for a 3D design tool"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with vibrant color palette including orange, red, yellow, and green shades. Define custom gradients for backgrounds. Set modern sans-serif font family"
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply global styles with vibrant gradient background. Set default typography styles with clean, modern font. Define CSS custom properties for theme colors"
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component with main 3D canvas area occupying most of the viewport and a side panel for controls. Use flexbox or grid to position elements. Apply responsive design for smaller screens"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap application content in Layout component. Position Scene3D in main canvas area and ControlPanel in side panel. Ensure layout emphasizes the 3D canvas while keeping controls accessible"
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Display generated background images as static assets from frontend/public/assets/generated",
+      "acceptanceCriteria": [
+        "Generated images are referenced from the public assets directory",
+        "Images load correctly in the UI without backend routing"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create hero section component that displays the generated hero background image from frontend/public/assets/generated/hero-3d.dim_1920x1080.png as a background using CSS background-image or img tag. Overlay title and tagline text on top of the image"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render HeroSection component above or integrated with the main Layout component. Ensure the hero image loads correctly from the public assets directory"
+        }
+      ]
+    }
+  ]
+}

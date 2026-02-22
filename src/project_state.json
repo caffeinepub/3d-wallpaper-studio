@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "3D wallpaper creation application",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Abstract geometric 3D-style hero background with vibrant gradients and depth (hero-3d.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-3d-scene-using-react-three-fiber-that-renders-dynamic-3d-wallpaper-designs-with-customizable-geometries-materials-and-lighting",
+      "title": "Create a 3D scene using React Three Fiber that renders dynamic 3D wallpaper designs with customizable geometries, materials, and lighting",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-controls-to-customize-3d-wallpaper-properties-including-colors-geometry-type-animation-speed-and-background",
+      "title": "Implement controls to customize 3D wallpaper properties including colors, geometry type, animation speed, and background",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-functionality-to-export-the-3d-wallpaper-as-a-high-resolution-image-file",
+      "title": "Add functionality to export the 3D wallpaper as a high-resolution image file",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-store-user-created-wallpaper-presets-in-the-backend-for-later-retrieval",
+      "title": "Store user-created wallpaper presets in the backend for later retrieval",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-modern-creative-visual-theme-with-vibrant-colors-smooth-gradients-and-an-intuitive-layout-that-emphasizes-the-3d-canvas-while-keeping-controls-accessible",
+      "title": "Design a modern, creative visual theme with vibrant colors, smooth gradients, and an intuitive layout that emphasizes the 3D canvas while keeping controls accessible",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-generated-background-images-as-static-assets-from-frontend-public-assets-generated",
+      "title": "Display generated background images as static assets from frontend/public/assets/generated",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create 3D wallpaper generation functionality",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "3d",
+  "projectName": "3D Wallpaper Studio",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

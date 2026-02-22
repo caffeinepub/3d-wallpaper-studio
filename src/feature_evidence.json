@@ -1,0 +1,123 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-3d-scene-using-react-three-fiber-that-renders-dynamic-3d-wallpaper-designs-with-customizable-geometries-materials-and-lighting",
+      "featureTitle": "Create a 3D scene using React Three Fiber that renders dynamic 3D wallpaper designs with customizable geometries, materials, and lighting",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Geometry3D.tsx",
+        "frontend/src/components/Scene3D.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-controls-to-customize-3d-wallpaper-properties-including-colors-geometry-type-animation-speed-and-background",
+      "featureTitle": "Implement controls to customize 3D wallpaper properties including colors, geometry type, animation speed, and background",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ControlPanel.tsx",
+        "frontend/src/hooks/useWallpaperConfig.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-functionality-to-export-the-3d-wallpaper-as-a-high-resolution-image-file",
+      "featureTitle": "Add functionality to export the 3D wallpaper as a high-resolution image file",
+      "files": [
+        "frontend/src/components/ControlPanel.tsx",
+        "frontend/src/hooks/useSceneExport.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-store-user-created-wallpaper-presets-in-the-backend-for-later-retrieval",
+      "featureTitle": "Store user-created wallpaper presets in the backend for later retrieval",
+      "files": [
+        "frontend/src/components/ControlPanel.tsx",
+        "frontend/src/components/PresetManager.tsx",
+        "frontend/src/hooks/usePresetManager.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-modern-creative-visual-theme-with-vibrant-colors-smooth-gradients-and-an-intuitive-layout-that-emphasizes-the-3d-canvas-while-keeping-controls-accessible",
+      "featureTitle": "Design a modern, creative visual theme with vibrant colors, smooth gradients, and an intuitive layout that emphasizes the 3D canvas while keeping controls accessible",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-generated-background-images-as-static-assets-from-frontend-public-assets-generated",
+      "featureTitle": "Display generated background images as static assets from frontend/public/assets/generated",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HeroSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
